@@ -5,7 +5,8 @@ A zero-dependency Python phonebook with 10,000 deterministic sample contacts, a 
 ## Run with Docker
 
 ```bash
-API_KEY='replace-with-a-long-random-secret' docker compose up --build
+docker build -t pbmcp .
+docker run --rm -p 8000:8000 -e API_KEY='replace-with-a-long-random-secret' -v phonebook-data:/data pbmcp
 ```
 
 Open `http://localhost:8000`. Data is generated on first boot and persisted in the `phonebook-data` volume.

@@ -1,8 +1,8 @@
 services:
   pbmcp:
     build: .
-    ports:
-      - "8000:8000"
+    expose:
+      - "8000"
     environment:
       API_KEY: ${API_KEY:?Set API_KEY}
     volumes:
